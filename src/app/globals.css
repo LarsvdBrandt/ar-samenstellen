@@ -93,7 +93,7 @@ a { color: var(--navy-700); }
 .as-zacht { color: var(--text-on-light-muted); font-size: 0.92rem; }
 .as-vol--onderkop { min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); }
 
-.as-start { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.as-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .as-start__knop {
   display: grid; gap: 4px; align-content: start; text-align: left; min-height: 96px; padding: 14px 16px; cursor: pointer;
   border-radius: 14px; border: 1px solid var(--line-light); background: var(--paper);

@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "uitvoer/**",
     "test-results/**",
+    // het proefproject met de originele viewers (eigen afhankelijkheden, zie hulp/origineel/README.md)
+    "hulp/**",
     "playwright-report/**",
     // Draco-decoder uit three/examples/jsm/libs/draco/gltf (van derden, geminificeerd)
     "public/draco/**",

@@ -157,6 +157,54 @@ test("de klant kijkt live mee, ook na verversen en na een verbroken verbinding; 
   await telefoon.close();
 });
 
+test("mislukt de AR-export, dan ziet de samensteller dat en kan hij het opnieuw proberen; de klant krijgt nooit een oud model", async ({ browser }) => {
+  const bureau = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const telefoon = await browser.newContext({ ...devices["Pixel 7"] });
+  const samensteller = await bureau.newPage();
+  const klant = await telefoon.newPage();
+  // Storage is even onbereikbaar: elke upload van een AR-bestand mislukt
+  let kapot = true;
+  await samensteller.route("**/storage/v1/object/ar/**", (route) => (kapot ? route.abort("failed") : route.continue()));
+
+  await logIn(samensteller);
+  await samensteller.getByRole("button", { name: /^Cube/ }).click();
+  await expect(samensteller).toHaveURL(/\/samensteller\/[0-9a-f-]{36}$/);
+  await samensteller.getByRole("button", { name: "Delen met klant" }).click();
+  const link = await samensteller.locator("[data-test=klantlink]").inputValue();
+  await samensteller.getByRole("button", { name: "Sluiten", exact: true }).click();
+  await klant.goto(link);
+  await expect(klant.locator("[data-test=wat]")).toHaveText("Cube · 400 × 350 cm");
+
+  const arStatus = samensteller.locator("[data-test=ar-status]");
+  await expect(arStatus).toHaveText("AR klaarzetten mislukt", { timeout: 30_000 });
+  // de klant ziet geen actieve knop: er is geen bestand voor dit model
+  const arKnop = klant.locator("[data-test=ar-knop]");
+  await expect(arKnop).toHaveAttribute("data-klaar", "nee");
+  await expect(arKnop).toBeDisabled();
+  await expect(arKnop).toHaveText("AR wordt klaargezet…");
+
+  // Storage is terug: opnieuw proberen lukt, en nu mag de klant
+  kapot = false;
+  await samensteller.getByRole("button", { name: "Opnieuw proberen" }).click();
+  await expect(arStatus).toHaveText("AR staat klaar", { timeout: 30_000 });
+  await expect(arKnop).toHaveAttribute("data-klaar", "ja", { timeout: 15_000 });
+  await expect(arKnop).toBeEnabled();
+
+  // op een computer zonder AR: de knop toont een QR-code om de sessie op de telefoon te openen
+  const computer = await bureau.newPage();
+  await computer.goto(link);
+  await computer.locator("[data-test=ar-knop]").click();
+  await expect(computer.getByRole("img", { name: "QR-code om deze sessie op een telefoon te openen" })).toBeVisible();
+  await expect(computer.getByText("AR werkt op een telefoon of tablet")).toBeVisible();
+
+  // opruimen: de sessie sluiten
+  await samensteller.getByRole("button", { name: "Sessie sluiten" }).click();
+  await samensteller.getByRole("alertdialog").getByRole("button", { name: "Sessie sluiten" }).click();
+  await expect(klant.getByRole("heading", { name: "Deze sessie is gesloten" })).toBeVisible();
+  await bureau.close();
+  await telefoon.close();
+});
+
 test("een onbekende link en een niet-ingelogde bezoeker komen nergens", async ({ page }) => {
   await page.goto(`/k/${"0".repeat(48)}`);
   await expect(page.getByRole("heading", { name: "Deze sessie is gesloten" })).toBeVisible();

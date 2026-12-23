@@ -12,3 +12,6 @@ playwright-report/
 /uitvoer/
 supabase/.temp/
 supabase/.branches/
+hulp/origineel/node_modules/
+hulp/origineel/dist/
+hulp/origineel/package-lock.json

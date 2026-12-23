@@ -1,0 +1,20 @@
+{
+  "name": "origineel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "vite preview --port 3200 --strictPort"
+  },
+  "dependencies": {
+    "@radix-ui/react-toggle-group": "^1.2.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "@types/three": "0.181.0",
+    "@vitejs/plugin-react": "^5",
+    "vite": "^7"
+  }
+}
