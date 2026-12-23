@@ -50,6 +50,7 @@ Zie `.env.example`. `.env.local` staat in `.gitignore`.
 | `npm run test:db` | wie mag wat, tegen de lokale Supabase |
 | `npm run test:e2e` | twee browsers (samensteller en klant) tegen de gebouwde app en de lokale Supabase |
 | `npm run build` · `npm run controle:bundel` | productiebuild, en de controle dat de bundel schoon is |
+| `npm run proef:live -- <adres>` | de keten op de gepubliceerde site, tegen het echte Supabase-project |
 
 `test:db` en `test:e2e` gebruiken altijd de lokale Supabase, wat er ook in `.env.local` staat.
 
@@ -63,7 +64,13 @@ Zie `.env.example`. `.env.local` staat in `.gitignore`.
 4. Maak de samenstellers aan: `npm run gebruiker -- naam@bedrijf.nl` (met `SUPABASE_SECRET_KEY` in `.env.local`).
 5. Aanbevolen: Realtime → Settings → "Allow public access" uit. De app gebruikt alleen besloten kanalen.
 
-**Vercel**: importeer de repo, zet `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_KEY` en eventueel `NEXT_PUBLIC_SITE_URL`, en publiceer. Er zijn geen serverfuncties met geheimen: de secret key hoort niet in Vercel.
+De sleutels haal je op met `npx supabase projects api-keys --reveal` (zonder `--reveal` is de secret key gemaskeerd). Stap 2 en 3 kunnen ook met `npx supabase db push --remote` en `npx supabase config push`: `supabase/config.jsonc` zet registratie uit.
+
+**Vercel**: zet `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_KEY` en eventueel `NEXT_PUBLIC_SITE_URL`, en publiceer met `npx vercel deploy --prod`. `vercel.json` legt het framework (Next.js) vast. Er zijn geen serverfuncties met geheimen: de secret key hoort niet in Vercel.
+
+**Nu live**: https://ar-samenstellen.vercel.app (Vercel-team `larsvdbrandts-projects`), met het Supabase-project `ar-samenstellen` in Frankfurt. Het Vercel-project is niet aan GitHub gekoppeld: een push publiceert niet vanzelf.
+
+Na elke publicatie: `npm run proef:live -- https://ar-samenstellen.vercel.app`. Dat loopt de hele keten door met twee browsers tegen de echte omgeving, met een tijdelijk testaccount dat daarna weer wordt verwijderd.
 
 ## Hoe het werkt
 

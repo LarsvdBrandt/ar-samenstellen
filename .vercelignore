@@ -1,0 +1,7 @@
+# Niet mee naar Vercel: geheimen, testuitvoer en hulpprojecten.
+.env*
+uitvoer
+test-results
+playwright-report
+hulp
+supabase/.temp

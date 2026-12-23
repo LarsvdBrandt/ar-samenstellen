@@ -21,7 +21,8 @@
     "db:reset": "supabase db reset",
     "db:env": "node scripts/lokaal-env.mjs",
     "gebruiker": "node scripts/gebruiker-aanmaken.mjs",
-    "controle:bundel": "node scripts/bundel-controle.mjs"
+    "controle:bundel": "node scripts/bundel-controle.mjs",
+    "proef:live": "node scripts/live-proef.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
