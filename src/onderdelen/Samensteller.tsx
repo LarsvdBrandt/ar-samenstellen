@@ -49,7 +49,7 @@ export default function Samensteller({ staat, zetStaat, onder }: {
   };
 
   return (
-    <section className="og-vc og-rl as-werk" aria-label={`${product.naam} samenstellen`}>
+    <section className={`og-vc as-werk${product.klasse ? ` ${product.klasse}` : ""}`} aria-label={`${product.naam} samenstellen`}>
       <div className="og-vc__stage">
         <ProductViewer productId={product.id} config={config} stand={stand} focus={staat.focus} onStand={(patch) => zetStaat((vorige) => zetStand(vorige, patch))} />
       </div>

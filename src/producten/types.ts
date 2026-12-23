@@ -69,6 +69,8 @@ export interface Product<C extends object = object, S extends object = object> {
   naam: string;
   /** Eén regel voor in de productkiezer. */
   omschrijving: string;
+  /** CSS-klasse uit de bron die om de opties en de viewer van dit product hoort (het rolluik: "og-rl"). */
+  klasse?: string;
   standaard: C;
   /** Leest een samenstelling van buiten (database, kanaal) en zet hem binnen de regels van het product. */
   schema: ZodType<C>;

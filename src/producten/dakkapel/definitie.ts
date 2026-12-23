@@ -67,7 +67,7 @@ export const dakkapel: Product<DakkapelConfig, DakkapelStand> = {
   ar: {
     plaatsing: "vloer",
     // het dak telt alleen mee via de helling waar de wangen op aansluiten
-    invoer: ({ dak: _dak, helling: _helling, ...rest }) => ({ ...rest, graden: huisGraden({ dak: _dak, helling: _helling } as DakkapelConfig) }),
+    invoer: (c) => ({ ...Object.fromEntries(Object.entries(c).filter(([k]) => k !== "dak" && k !== "helling")), graden: huisGraden(c) }),
     bouw: (c) => import("./ar").then((m) => m.bouwVoorAR(c)),
   },
   laadViewer: () => import("./Viewer"),

@@ -24,6 +24,7 @@ export const rolluik: Product<Raam, RolluikStand> = {
   id: "rolluik",
   naam: "Rolluik",
   omschrijving: "Elektrisch voorzetrolluik met de kast op de gevel, met standaard of solar motor.",
+  klasse: "og-rl",
   standaard: DEFAULT_RAAM,
   schema: configSchema<Raam>(
     { gevel: keuze(GEVELS), etage: keuze(ETAGES), kleur: keuze(KLEUREN), motor: keuze(MOTOREN), breedte: maat, hoogte: maat },

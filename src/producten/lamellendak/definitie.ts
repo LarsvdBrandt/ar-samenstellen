@@ -75,7 +75,7 @@ export const lamellendak: Product<LamellendakConfig, LamellendakStand> = {
   ar: {
     plaatsing: "vloer",
     // `moment` (dag of avond) verandert het model niet
-    invoer: ({ moment: _moment, ...rest }) => rest,
+    invoer: (c) => Object.fromEntries(Object.entries(c).filter(([k]) => k !== "moment")),
     bouw: (c) => import("./ar").then((m) => m.bouwVoorAR(c)),
   },
   laadViewer: () => import("./Viewer"),
