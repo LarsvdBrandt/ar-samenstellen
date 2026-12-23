@@ -126,6 +126,7 @@ In beide kan de klant het product verplaatsen, draaien en met twee vingers schal
 | Dubbelzijdige materialen | de achterkant als omgedraaide geometrie |
 | `verf()` dempt wit en crème voor de zon van de viewer | de echte RAL-kleur uit `options.ts` |
 | Model op zijn plek in de tuin of op raamhoogte | nulpunt midden onder; rolluik met de achterkant op z = 0 en verankerd aan een muur |
+| Rolluik rechtop (y omhoog) | in de USDZ een kwartslag gedraaid: AR Quick Look legt op een muur +y langs de normaal en −z omhoog. De GLB voor Scene Viewer blijft rechtop. |
 | Herhaling en draaiing van een textuur op de textuur zelf | in de UV's gebakken (Quick Look rekent die transformatie verkeerd uit) |
 | Profielen met 4 mm afgeronde randen | rechte randen. Met afronding was een volle veranda 13,8 MB als USDZ; nu is het grootste bestand 1,7 MB. |
 
@@ -205,14 +206,14 @@ De originele viewers draaien daarvoor in een klein Vite-project buiten de bronre
 - **Dichte naden in het rolluik in AR**, in plaats van de gaatjes in een textuur te bakken: eenvoudiger en in elke AR-app gelijk.
 - **Stappen als tabbladen.** In de bron moet je de stappen op volgorde doorlopen; de samensteller springt vrij heen en weer.
 - **Een knop "Avond" in de viewer** bij veranda, Cube en lamellendak, zodat de samensteller het licht kan laten zien zonder LED te kiezen.
-- **Rolluik in AR:** de onderkant van de geleiders ligt op y = 0 en de achterkant op z = 0. De klant schuift het zelf op zijn plek tegen de muur.
+- **Rolluik in AR:** de achterkant ligt op het vlak van de muur. In de GLB (Android) ligt de onderkant van de geleiders op y = 0; in de USDZ (iPhone) ligt het midden van de hoogte op het punt waar de klant op de muur richt. De klant schuift het daarna zelf op zijn plek.
 - **Werkbranch `opbouw`.** De repo was leeg; de commits staan op `opbouw` en zijn niet gepusht.
 
 ## Wat niet getest kon worden
 
 Echte AR is niet getest: daar is een telefoon met camera voor nodig. Wel getest: de bestanden zelf (maat, nulpunt, inhoud, `usdchecker --arkit`), dat ze op een openbare URL staan met het juiste contenttype, en de link en de intent waarmee AR start. Quick Look op de Mac wilde in de testomgeving geen miniaturen maken.
 
-Twee dingen staan daardoor niet vast en horen bovenaan de testlijst: hoe AR Quick Look een model draait op een verticaal vlak (muur), en of Scene Viewer het rolluik op de muur plaatst.
+De eerste proef op een telefoon liet zien dat het rolluik plat uit de muur stak. De USDZ is daarna een kwartslag gedraaid (`voorMuurInQuickLook` in `src/ar/exporteer.ts`), zoals model-viewer dat ook doet. De richting volgt uit de assen van een verticaal anker in ARKit en uit wat anderen melden, maar is pas zeker na een nieuwe proef: hangt het rolluik ondersteboven, dan moet de draaiing de andere kant op. Of Scene Viewer (Android) het rolluik op de muur plaatst, staat ook nog niet vast.
 
 ### Testlijst op een echte telefoon
 

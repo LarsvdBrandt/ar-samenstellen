@@ -204,10 +204,57 @@ for (const p of PRODUCTEN) {
           // teruglezen: dezelfde maat en hetzelfde nulpunt als de GLB, en evenveel onderdelen
           const usd = leesUSDZ(usdz);
           const usdMaat = maten(usd);
-          for (const as of ["x", "y", "z"] as const) {
-            expect(binnen(usdMaat[as], uit[as]), `USDZ ${as}: ${usdMaat[as].toFixed(4)} m, GLB ${uit[as].toFixed(4)} m`).toBe(true);
+          if (p.ar.plaatsing === "muur") {
+            /*
+             * Op een muur legt AR Quick Look +y langs de normaal (de kamer in) en −z langs de muur omhoog.
+             * De USDZ is daarom een kwartslag gedraaid ten opzichte van de GLB: de diepte staat langs y,
+             * de hoogte langs z, de achterkant ligt op y = 0 en het midden van de hoogte op het ankerpunt.
+             */
+            expect(binnen(usdMaat.x, uit.x), "USDZ breedte langs x").toBe(true);
+            expect(binnen(usdMaat.y, uit.z), `USDZ diepte langs y: ${usdMaat.y.toFixed(4)} m, GLB z ${uit.z.toFixed(4)} m`).toBe(true);
+            expect(binnen(usdMaat.z, uit.y), `USDZ hoogte langs z: ${usdMaat.z.toFixed(4)} m, GLB y ${uit.y.toFixed(4)} m`).toBe(true);
+            expect(Math.abs(usdMaat.doos.min.y), "USDZ: achterkant op het vlak van de muur (y = 0)").toBeLessThan(eps);
+            expect(Math.abs(usdMaat.doos.min.z + usdMaat.doos.max.z) / 2, "USDZ: midden van de hoogte op het ankerpunt").toBeLessThan(eps);
+            expect(Math.abs(usdMaat.doos.min.x + usdMaat.doos.max.x) / 2, "USDZ: midden op x = 0").toBeLessThan(eps);
+            // de goede kant op: de kast (het deel dat het verst van de muur steekt) zit boven, dus aan de kant van −z,
+            // en steekt de kamer in (+y). Andersom zou het rolluik ondersteboven of met de rug naar de kamer hangen.
+            const punt = new THREE.Vector3();
+            let ver = 0, boven = 0;
+            usd.traverse((o) => {
+              const mesh = o as THREE.Mesh;
+              if (!mesh.isMesh) return;
+              const pos = mesh.geometry.attributes.position;
+              for (let i = 0; i < pos.count; i++) {
+                punt.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+                if (punt.y > usdMaat.doos.max.y * 0.6) {
+                  ver++;
+                  if (punt.z < 0) boven++;
+                }
+              }
+            });
+            expect(ver, "er steekt iets de kamer in").toBeGreaterThan(0);
+            expect(boven, "de kast zit boven (−z) en steekt de kamer in (+y)").toBe(ver);
+            // en de GLB voor Scene Viewer blijft rechtop: de kast boven langs +y, de kamer in langs +z
+            let glbVer = 0, glbBoven = 0;
+            scene.traverse((o) => {
+              const mesh = o as THREE.Mesh;
+              if (!mesh.isMesh) return;
+              const pos = mesh.geometry.attributes.position;
+              for (let i = 0; i < pos.count; i++) {
+                punt.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+                if (punt.z > uit.doos.max.z * 0.6) {
+                  glbVer++;
+                  if (punt.y > uit.y / 2) glbBoven++;
+                }
+              }
+            });
+            expect(glbBoven, "GLB: de kast zit boven (+y)").toBe(glbVer);
+          } else {
+            for (const as of ["x", "y", "z"] as const) {
+              expect(binnen(usdMaat[as], uit[as]), `USDZ ${as}: ${usdMaat[as].toFixed(4)} m, GLB ${uit[as].toFixed(4)} m`).toBe(true);
+            }
+            expect(Math.abs(usdMaat.doos.min.y), "USDZ: onderkant op y = 0").toBeLessThan(eps);
           }
-          expect(Math.abs(usdMaat.doos.min.y), "USDZ: onderkant op y = 0").toBeLessThan(eps);
           let usdMeshes = 0;
           usd.traverse((o) => {
             if ((o as THREE.Mesh).isMesh) usdMeshes++;

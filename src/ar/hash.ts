@@ -10,7 +10,8 @@
 
 import { product } from "@/producten";
 
-export const EXPORT_VERSIE = 1;
+// 2: de USDZ van een muurproduct (rolluik) is gedraaid voor AR Quick Look (zie exporteer.ts)
+export const EXPORT_VERSIE = 2;
 
 /** JSON met de sleutels op volgorde: dezelfde inhoud geeft altijd dezelfde tekst. */
 export function vasteJson(v: unknown): string {
