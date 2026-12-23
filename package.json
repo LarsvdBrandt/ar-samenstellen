@@ -1,0 +1,47 @@
+{
+  "name": "ar-samenstellen",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:ar": "vitest run --project ar",
+    "test:db": "vitest run --project db",
+    "test:e2e": "playwright test",
+    "test:alles": "vitest run && playwright test",
+    "supabase": "supabase",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "gebruiker": "node scripts/gebruiker-aanmaken.mjs",
+    "controle:bundel": "node scripts/bundel-controle.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "16.4.6",
+    "qrcode-generator": "^2.0.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "0.186.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.186.0",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "supabase": "^3.8.0",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

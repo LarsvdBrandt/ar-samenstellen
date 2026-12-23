@@ -1,0 +1,46 @@
+{
+  // Lokale Supabase voor ontwikkelen en testen (npm run db:start). De instellingen die ertoe doen
+  // voor de beveiliging staan hier én in de README, omdat je ze op het echte project zelf moet zetten:
+  //   - auth.enable_signup = false: geen openbare registratie, samenstellers maak je aan met `npm run gebruiker`
+  //   - storage.file_size_limit: een AR-bestand blijft ruim onder deze grens
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "ar-samenstellen",
+  "api": {
+    "enabled": true,
+    "port": 54321,
+    "schemas": ["public"],
+    "extra_search_path": ["public", "extensions"],
+    "max_rows": 1000
+  },
+  "db": {
+    "port": 54322,
+    "shadow_port": 54320,
+    "major_version": 17,
+    "migrations": { "enabled": true },
+    "seed": { "enabled": false }
+  },
+  "realtime": { "enabled": true },
+  "studio": { "enabled": false },
+  "local_smtp": { "enabled": false },
+  "storage": {
+    "enabled": true,
+    "file_size_limit": "40MiB"
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:3000",
+    "additional_redirect_urls": ["http://localhost:3000"],
+    "jwt_expiry": 3600,
+    "enable_refresh_token_rotation": true,
+    "refresh_token_reuse_interval": 10,
+    "enable_signup": false,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 10,
+    "email": {
+      "enabled": true,
+      "enable_confirmations": false
+    }
+  },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}

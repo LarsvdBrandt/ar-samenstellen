@@ -1,0 +1,136 @@
+/* =============================================================================
+   Rolluiken-configurator (/rolluiken): bovenop de veranda-opmaak (veranda.css).
+   De bediening in de 3D is glas op het beeld: licht en rustig overdag, donker 's avonds.
+   ============================================================================= */
+
+.og-rl-viewer { background: #d9e2e8; }
+.og-rl-viewer.is-evening { background: #0a1221; }
+
+/* linksboven: één werkbalk (shadcn ToggleGroup): buiten/binnen, een streepje, dan dag/avond als icoon */
+.og-rl-bar {
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 10px;
+  background: #fff; border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 16px rgba(15, 23, 42, 0.08);
+  transition: background-color 0.6s var(--og-ease), border-color 0.6s;
+}
+.og-rl-groep { display: flex; gap: 2px; }
+.og-rl-streep { width: 1px; height: 20px; margin: 0 4px; background: rgba(15, 23, 42, 0.12); }
+.og-rl-schakel {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 10px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--og-muted);
+  font-family: var(--og-display); font-size: 0.84rem; font-weight: 500; cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.og-rl-schakel--icoon { width: 32px; padding: 0; }
+.og-rl-schakel:hover { background: #f1f5f9; color: var(--og-ink); }
+.og-rl-schakel[data-state="on"] { background: var(--og-navy-900); color: #fff; }
+.og-rl-schakel:focus-visible { outline: 2px solid var(--og-blue-500); outline-offset: 1px; }
+
+.is-evening .og-rl-bar { background: rgba(15, 23, 42, 0.9); border-color: rgba(255, 255, 255, 0.1); }
+.is-evening .og-rl-streep { background: rgba(255, 255, 255, 0.14); }
+.is-evening .og-rl-schakel { color: rgba(255, 255, 255, 0.7); }
+.is-evening .og-rl-schakel:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.is-evening .og-rl-schakel[data-state="on"] { background: #f5d9a8; color: #2a1a08; }
+
+/* onderaan in het midden: de bediening als kaartje van een slim-huis-app: metertje, stand, en drie knoppen */
+.og-rl-remote {
+  position: absolute; left: 50%; bottom: 16px; z-index: 2; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; border-radius: 16px;
+  background: #fff; border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 28px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.6s var(--og-ease), border-color 0.6s;
+}
+/* het metertje: een raampje met de kast erboven en de lamellen die meezakken */
+.og-rl-remote__meter {
+  position: relative; flex: none; width: 26px; height: 34px; margin-top: 4px; border-radius: 3px;
+  background: linear-gradient(180deg, #dbe8f3, #f4f8fb); box-shadow: inset 0 0 0 1.5px var(--og-navy-900); overflow: hidden;
+}
+.og-rl-remote__meter::before {
+  content: ""; position: absolute; left: -2px; right: -2px; top: 0; height: 5px; z-index: 1; background: var(--og-navy-900);
+}
+.og-rl-remote__meter span {
+  position: absolute; left: 1.5px; right: 1.5px; top: 0; height: calc(var(--dicht, 0.6) * 100%);
+  background: repeating-linear-gradient(180deg, #5b6b7d 0 2.5px, #3f4e5f 2.5px 3.5px);
+}
+.og-rl-remote__tekst { display: flex; flex-direction: column; width: 112px; line-height: 1.2; white-space: nowrap; }
+.og-rl-remote__tekst strong { font-family: var(--og-display); font-size: 0.88rem; font-weight: 600; color: var(--og-ink); }
+.og-rl-remote__tekst small { font-size: 0.76rem; color: var(--og-muted); font-variant-numeric: tabular-nums; }
+.og-rl-remote__knoppen { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: #f1f5f9; }
+.og-rl-remote button {
+  width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px; cursor: pointer;
+  display: grid; place-items: center; color: var(--og-navy-900); background: transparent;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+.og-rl-remote button svg { transition: transform 0.12s ease-out; }
+/* hover alleen met een muis (op een telefoon blijft hij anders hangen); de pijl schuift mee in zijn richting */
+@media (hover: hover) {
+  .og-rl-remote button:hover:not(:disabled) { background: rgba(18, 40, 63, 0.1); }
+  .og-rl-remote button[aria-label="Omhoog"]:hover:not(:disabled) svg { transform: translateY(-2px); }
+  .og-rl-remote button[aria-label="Omlaag"]:hover:not(:disabled) svg { transform: translateY(2px); }
+}
+.og-rl-remote button:active:not(:disabled) { transform: scale(0.96); transition-duration: 0.1s; }
+/* de richting waarin hij beweegt: donkerblauw, ook met de muis erop */
+.og-rl-remote button.is-on, .og-rl-remote button.is-on:hover:not(:disabled) { background: var(--og-navy-900); color: #fff; }
+.og-rl-remote button:disabled { opacity: 0.4; cursor: default; }
+.og-rl-remote button:focus-visible { outline: 2px solid var(--og-navy-900); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .og-rl-remote button svg, .og-rl-remote button { transition: none; transform: none !important; }
+}
+
+.is-evening .og-rl-remote { background: rgba(15, 23, 42, 0.9); border-color: rgba(255, 255, 255, 0.1); }
+.is-evening .og-rl-remote__tekst strong { color: #fff; }
+.is-evening .og-rl-remote__tekst small { color: rgba(255, 255, 255, 0.6); }
+.is-evening .og-rl-remote__meter { background: linear-gradient(180deg, #f5d9a8, #c99a55); box-shadow: inset 0 0 0 1.5px #f5d9a8; }
+.is-evening .og-rl-remote__meter::before { background: #f5d9a8; }
+.is-evening .og-rl-remote__knoppen { background: rgba(255, 255, 255, 0.06); }
+.is-evening .og-rl-remote button { color: #fff; }
+@media (hover: hover) { .is-evening .og-rl-remote button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); } }
+.is-evening .og-rl-remote button:focus-visible { outline-color: #f5d9a8; }
+.is-evening .og-rl-remote button.is-on, .is-evening .og-rl-remote button.is-on:hover:not(:disabled) { background: #f5d9a8; color: #2a1a08; }
+
+/* ---------- Panel: de bouwstenen van de veranda (kaarten, tegels, maatvelden); alleen dit is eigen ---------- */
+.og-rl-nav .og-vc-nav__next:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+/* de stappenbalk van de veranda heeft 6 vakken; het rolluik heeft er 4, over dezelfde breedte */
+.og-rl .og-vc-progress ol { grid-template-columns: repeat(4, 1fr); }
+.og-rl-let { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--og-sand); font-size: 0.86rem; line-height: 1.45; }
+
+.og-rl .og-dk-kleuren { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.og-rl .og-dk-kleur__label small { display: block; font-size: 0.72rem; color: var(--og-muted); font-weight: 400; }
+
+/* onderbalk: zoals bij de veranda, één brede knop */
+.og-rl-nav .og-vc-nav__actions { flex: 1; }
+.og-rl-nav .og-vc-nav__next { flex: 1; }
+
+@media (max-width: 860px) {
+  .og-rl-bar { top: 10px; left: 10px; padding: 3px; }
+  .og-rl-schakel { height: 30px; padding: 0 8px; font-size: 0.8rem; }
+  .og-rl-schakel--icoon { width: 30px; padding: 0; }
+  /* op de telefoon staand aan de rechterkant, naast het raam in plaats van erover:
+     het metertje bovenaan, de knoppen eronder */
+  .og-rl-remote { left: auto; right: 10px; bottom: auto; top: 58px; transform: none; flex-direction: column; gap: 8px; padding: 10px 4px 4px; border-radius: 13px; }
+  .og-rl-remote__meter { width: 20px; height: 26px; margin-top: 3px; }
+  .og-rl-remote__tekst { display: none; }
+  .og-rl-remote__knoppen { flex-direction: column; }
+  .og-rl-remote button { width: 44px; height: 44px; }
+}
+
+/* Keuzetegels zonder plaatje (gevel, verdieping): een rondje links met de naam ernaast, op één lijn.
+   Gekozen: het rondje wordt donkerblauw met een vinkje. Zo staat het vinkje niet meer tegen de tekst
+   aan in een hoek, en lijnt alles netjes uit. */
+.og-rl .og-vc-tiles--compact .og-vc-tile {
+  display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 10px;
+  min-height: 52px; padding: 12px 14px; text-align: left;
+}
+.og-rl .og-vc-tiles--compact .og-vc-tile::before {
+  content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; box-shadow: inset 0 0 0 1.5px var(--og-blue-300);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.og-rl .og-vc-tiles--compact .og-vc-tile:hover:not(:disabled)::before { box-shadow: inset 0 0 0 1.5px var(--og-navy-900); }
+.og-rl .og-vc-tiles--compact .og-vc-tile.is-selected::before {
+  box-shadow: none;
+  background: var(--og-navy-900) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+.og-rl .og-vc-tiles--compact .og-vc-tile.is-selected::after { content: none; }
+.og-rl .og-vc-tiles--compact .og-vc-tile__label { white-space: nowrap; }

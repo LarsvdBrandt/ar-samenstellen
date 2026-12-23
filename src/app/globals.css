@@ -1,0 +1,86 @@
+/* Basis van de app. De kleuren komen uit src/thema.tsx (als CSS-variabelen op <html>). */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-on-light);
+  background: var(--sand-100);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--navy-700); }
+:focus-visible { outline: 2px solid var(--navy-600); outline-offset: 2px; }
+
+/* ---------- Knoppen ---------- */
+.as-knop {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent;
+  background: var(--navy-900); color: #fff; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+.as-knop:hover { background: var(--navy-800); }
+.as-knop:disabled { opacity: 0.55; cursor: default; }
+.as-knop--licht { background: var(--paper); color: var(--text-on-light); border-color: var(--line-light); }
+.as-knop--licht:hover { background: var(--navy-50); }
+.as-knop--gevaar { background: var(--paper); color: var(--fout); border-color: #e6c3c0; }
+.as-knop--gevaar:hover { background: #fdf3f2; }
+.as-knop--klein { min-height: 36px; padding: 0 14px; font-size: 0.85rem; }
+
+/* ---------- Kop van de app ---------- */
+.as-kop {
+  position: sticky; top: 0; z-index: 20; height: var(--header-h);
+  display: flex; align-items: center; gap: 16px; padding: 0 clamp(16px, 3vw, 40px);
+  background: var(--paper); border-bottom: 1px solid var(--line-light);
+}
+.as-kop__merk { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-on-light); text-decoration: none; }
+.as-kop__midden { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; color: var(--text-on-light-muted); font-size: 0.9rem; }
+.as-kop__midden strong { color: var(--text-on-light); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.as-kop__rechts { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- Statusbolletje ---------- */
+.as-status { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-on-light-muted); white-space: nowrap; }
+.as-status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #b6bec5; }
+.as-status--aan { color: var(--goed); }
+.as-status--aan::before { background: var(--goed); box-shadow: 0 0 0 3px rgba(31, 122, 77, 0.16); }
+.as-status--bezig::before { background: var(--gold-500); animation: as-puls 1.2s ease-in-out infinite; }
+.as-status--fout { color: var(--fout); }
+.as-status--fout::before { background: var(--fout); }
+@keyframes as-puls { 50% { opacity: 0.35; } }
+
+/* ---------- Samenstellersscherm: de indeling van de configuratoren (og-vc), met eigen navigatie ---------- */
+.as-werk.og-vc { padding-top: 20px; padding-bottom: 32px; }
+.as-werk .og-vc__stage { height: calc(100vh - var(--header-h) - 40px); height: calc(100svh - var(--header-h) - 40px); top: calc(var(--header-h) + 20px); }
+
+/* productkiezer: van product wisselen tijdens de sessie */
+.as-producten { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.as-producten button {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-light); background: var(--paper);
+  font-weight: 600; font-size: 0.9rem; cursor: pointer; color: var(--text-on-light);
+}
+.as-producten button:hover { border-color: var(--navy-700); }
+.as-producten button[aria-pressed="true"] { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+
+/* stappen als tabbladen: vrij heen en weer springen */
+.as-stappen { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 16px; padding: 4px; border-radius: 12px; background: var(--sand-200); }
+.as-stappen button {
+  flex: 1 0 auto; min-height: 38px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent;
+  font-size: 0.86rem; font-weight: 600; color: var(--text-on-light-muted); cursor: pointer; white-space: nowrap;
+}
+.as-stappen button:hover { color: var(--text-on-light); }
+.as-stappen button[aria-selected="true"] { background: var(--paper); color: var(--text-on-light); box-shadow: var(--shadow-sm); }
+
+.as-maat { margin: 14px 4px 0; font-size: 0.85rem; color: var(--text-on-light-muted); }
+
+/* ---------- Schermvullende meldingen (laden, gesloten, fout) ---------- */
+.as-vol { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; text-align: center; }
+.as-vol__kaart { max-width: 420px; display: grid; gap: 14px; justify-items: center; }
+.as-vol__kaart h1 { font-size: 1.35rem; line-height: 1.25; }
+.as-vol__kaart p { color: var(--text-on-light-muted); }
+.as-draai { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--navy-100); border-top-color: var(--navy-800); animation: as-rond 0.8s linear infinite; }
+@keyframes as-rond { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .as-draai { animation-duration: 2.4s; } }
